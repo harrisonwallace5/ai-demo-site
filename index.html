@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Tools for Engineering &amp; Construction</title>
+    <meta
+      name="description"
+      content="Professional demo site for four AI tools focused on plumbing permitting, marine drawing analysis, P&ID extraction, and technical specification writing."
+    />
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              base: "#0f1117",
+              panel: "#151a24",
+              panelSoft: "#101622",
+              line: "rgba(148, 163, 184, 0.18)",
+              cyan: "#06b6d4",
+              soft: "#9fb6c8",
+            },
+            fontFamily: {
+              sans: [
+                "Avenir Next",
+                "Segoe UI Variable",
+                "Helvetica Neue",
+                "Helvetica",
+                "sans-serif",
+              ],
+              mono: [
+                "SFMono-Regular",
+                "Menlo",
+                "Monaco",
+                "Consolas",
+                "monospace",
+              ],
+            },
+            boxShadow: {
+              glow:
+                "0 0 0 1px rgba(6, 182, 212, 0.16), 0 24px 80px rgba(6, 182, 212, 0.12)",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --cyan: #06b6d4;
+        --cyan-soft: rgba(6, 182, 212, 0.16);
+        --panel-top: rgba(21, 26, 36, 0.96);
+        --panel-bottom: rgba(13, 18, 29, 0.9);
+        --line: rgba(148, 163, 184, 0.16);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #ffffff;
+        font-family: "Avenir Next", "Segoe UI Variable", "Helvetica Neue",
+          Helvetica, sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.18), transparent 26%),
+          radial-gradient(circle at 86% 16%, rgba(8, 145, 178, 0.12), transparent 22%),
+          radial-gradient(circle at 74% 70%, rgba(6, 182, 212, 0.08), transparent 20%);
+        z-index: -3;
+      }
+
+      .tech-grid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        background-size: 72px 72px;
+        opacity: 0.22;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 92%);
+        z-index: -2;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(68px);
+        opacity: 0.18;
+        pointer-events: none;
+        animation: float 12s ease-in-out infinite;
+      }
+
+      .surface {
+        background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+        border: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+
+      .card-glow {
+        transition:
+          transform 220ms ease,
+          border-color 220ms ease,
+          box-shadow 220ms ease,
+          background 220ms ease;
+      }
+
+      .card-glow:hover {
+        transform: translateY(-8px);
+        border-color: rgba(6, 182, 212, 0.36);
+        box-shadow:
+          0 0 0 1px rgba(6, 182, 212, 0.12),
+          0 26px 80px rgba(3, 105, 161, 0.2);
+      }
+
+      .metric-panel {
+        background:
+          linear-gradient(180deg, rgba(8, 12, 22, 0.92), rgba(15, 17, 23, 0.82));
+      }
+
+      .hero-line {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(6, 182, 212, 0.8),
+          transparent
+        );
+        animation: pulseline 4s ease-in-out infinite;
+      }
+
+      .text-gradient {
+        background: linear-gradient(135deg, #ffffff 0%, #c4f5ff 48%, #06b6d4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .fade-up {
+        animation: fadeup 800ms ease both;
+      }
+
+      .delay-1 {
+        animation-delay: 120ms;
+      }
+
+      .delay-2 {
+        animation-delay: 220ms;
+      }
+
+      .delay-3 {
+        animation-delay: 320ms;
+      }
+
+      .button-glow {
+        box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.2);
+      }
+
+      .button-glow:hover {
+        box-shadow:
+          inset 0 0 0 1px rgba(103, 232, 249, 0.4),
+          0 14px 32px rgba(6, 182, 212, 0.24);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          transform: translate3d(0, -18px, 0);
+        }
+      }
+
+      @keyframes pulseline {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scaleX(0.96);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes fadeup {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 20px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script>
+      (function () {
+        const h = React.createElement;
+        const email = "hwallace2131@gmail.com";
+
+        const products = [
+          {
+            name: "Plumbing Plan AI",
+            description:
+              "Permit-ready plumbing layouts from raw plans, with schedules and compliance built in.",
+            features: [
+              "Auto-detects plumbing endpoints from PDF or image floor plans",
+              "Generates permit packages with hot/cold water routing and isometric views",
+              "Produces pipe schedules, fixture schedules, WSFU calculations, and compliance reports",
+            ],
+            icon: PlumbingIcon,
+          },
+          {
+            name: "Marine Plan AI",
+            description:
+              "Scanned marine drawings converted into scale-accurate, HAER-aligned documentation.",
+            features: [
+              "Recovers printed drawing scale from scanned boat and vessel drawings",
+              "Parses offset tables and separates multi-scale sheets automatically",
+              "Validates outputs against HAER standards with a 10/10 exact match rate",
+            ],
+            icon: MarineIcon,
+          },
+          {
+            name: "P&ID Schematic Reader",
+            description:
+              "Vision-powered extraction of complete piping schematics into clean structured data.",
+            features: [
+              "Extracts pipe segments, valves, instruments, equipment, and flow arrows",
+              "Transforms any P&ID or piping schematic image into structured JSON",
+              "Uses GPT-4o Vision to capture dense component sets with full context",
+            ],
+            icon: PidIcon,
+          },
+          {
+            name: "AI Spec Writer",
+            description:
+              "Technical specification authoring from a short prompt to a full six-section document.",
+            features: [
+              "Turns a plain-English part description into a complete six-section technical spec",
+              "Covers dimensions, materials, manufacturing process, quality, and standards",
+              "Generates production-ready specification content in 15 seconds",
+            ],
+            icon: SpecIcon,
+          },
+        ];
+
+        const metrics = [
+          "28/28 compliance passes",
+          "10/10 exact scale matches",
+          "15 second spec generation",
+          "100% auto endpoint detection",
+        ];
+
+        function cx() {
+          return Array.prototype.slice
+            .call(arguments)
+            .filter(Boolean)
+            .join(" ");
+        }
+
+        function mailtoHref(productName) {
+          const subject = "Request Access - " + productName;
+          return "mailto:" + email + "?subject=" + encodeURIComponent(subject);
+        }
+
+        function IconShell(props) {
+          return h(
+            "div",
+            {
+              className:
+                "mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan/20 bg-cyan/10 text-cyan shadow-glow",
+            },
+            props.children
+          );
+        }
+
+        function SectionTag(props) {
+          return h(
+            "div",
+            {
+              className:
+                "mb-5 inline-flex items-center gap-2 rounded-full border border-cyan/20 bg-cyan/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-cyan",
+            },
+            [
+              h("span", {
+                key: "dot",
+                className: "h-2 w-2 rounded-full bg-cyan shadow-[0_0_18px_rgba(6,182,212,0.8)]",
+              }),
+              props.text,
+            ]
+          );
+        }
+
+        function ArrowUpRight() {
+          return h(
+            "svg",
+            {
+              viewBox: "0 0 20 20",
+              fill: "none",
+              className: "h-4 w-4",
+              "aria-hidden": "true",
+            },
+            [
+              h("path", {
+                key: "p1",
+                d: "M6 14L14 6",
+                stroke: "currentColor",
+                strokeWidth: "1.8",
+                strokeLinecap: "round",
+              }),
+              h("path", {
+                key: "p2",
+                d: "M7 6h7v7",
+                stroke: "currentColor",
+                strokeWidth: "1.8",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+            ]
+          );
+        }
+
+        function PlumbingIcon() {
+          return h(
+            "svg",
+            {
+              viewBox: "0 0 64 64",
+              fill: "none",
+              className: "h-8 w-8",
+              "aria-hidden": "true",
+            },
+            [
+              h("path", {
+                key: "p1",
+                d: "M18 18v14h12v14h16",
+                stroke: "currentColor",
+                strokeWidth: "3.2",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+              h("path", {
+                key: "p2",
+                d: "M30 18h16v14",
+                stroke: "currentColor",
+                strokeWidth: "3.2",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+              h("circle", {
+                key: "c1",
+                cx: "18",
+                cy: "18",
+                r: "4.2",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+              }),
+              h("circle", {
+                key: "c2",
+                cx: "30",
+                cy: "32",
+                r: "4.2",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+              }),
+              h("circle", {
+                key: "c3",
+                cx: "46",
+                cy: "18",
+                r: "4.2",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+              }),
+              h("circle", {
+                key: "c4",
+                cx: "46",
+                cy: "46",
+                r: "4.2",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+              }),
+            ]
+          );
+        }
+
+        function MarineIcon() {
+          return h(
+            "svg",
+            {
+              viewBox: "0 0 64 64",
+              fill: "none",
+              className: "h-8 w-8",
+              "aria-hidden": "true",
+            },
+            [
+              h("path", {
+                key: "p1",
+                d: "M10 38h44l-6 10H20L10 38Z",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinejoin: "round",
+              }),
+              h("path", {
+                key: "p2",
+                d: "M24 18v20",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinecap: "round",
+              }),
+              h("path", {
+                key: "p3",
+                d: "M24 18c9 2 14 6 18 12",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+              h("path", {
+                key: "p4",
+                d: "M14 52c4 0 4 2 8 2s4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2",
+                stroke: "currentColor",
+                strokeWidth: "2.4",
+                strokeLinecap: "round",
+              }),
+            ]
+          );
+        }
+
+        function PidIcon() {
+          return h(
+            "svg",
+            {
+              viewBox: "0 0 64 64",
+              fill: "none",
+              className: "h-8 w-8",
+              "aria-hidden": "true",
+            },
+            [
+              h("path", {
+                key: "p1",
+                d: "M12 18h18v10H12z",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+                strokeLinejoin: "round",
+              }),
+              h("circle", {
+                key: "c1",
+                cx: "46",
+                cy: "18",
+                r: "6",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+              }),
+              h("path", {
+                key: "p2",
+                d: "M30 23h10",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinecap: "round",
+              }),
+              h("path", {
+                key: "p3",
+                d: "M46 24v16",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinecap: "round",
+              }),
+              h("path", {
+                key: "p4",
+                d: "M18 42h14l6-6 6 6h8",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+              h("path", {
+                key: "p5",
+                d: "M49 40l3 3-3 3",
+                stroke: "currentColor",
+                strokeWidth: "2.8",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+            ]
+          );
+        }
+
+        function SpecIcon() {
+          return h(
+            "svg",
+            {
+              viewBox: "0 0 64 64",
+              fill: "none",
+              className: "h-8 w-8",
+              "aria-hidden": "true",
+            },
+            [
+              h("path", {
+                key: "p1",
+                d: "M20 12h18l10 10v30H20z",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinejoin: "round",
+              }),
+              h("path", {
+                key: "p2",
+                d: "M38 12v10h10",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinejoin: "round",
+              }),
+              h("path", {
+                key: "p3",
+                d: "M26 30h16M26 38h16M26 46h10",
+                stroke: "currentColor",
+                strokeWidth: "3",
+                strokeLinecap: "round",
+              }),
+            ]
+          );
+        }
+
+        function ProductCard(props) {
+          const product = props.product;
+          const Icon = product.icon;
+
+          return h(
+            "article",
+            {
+              className: cx(
+                "surface card-glow fade-up flex h-full flex-col rounded-3xl p-6 sm:p-7",
+                props.delayClass
+              ),
+            },
+            [
+              h(IconShell, { key: "icon" }, h(Icon)),
+              h(
+                "div",
+                {
+                  key: "body",
+                  className: "flex flex-1 flex-col",
+                },
+                [
+                  h(
+                    "h3",
+                    {
+                      key: "title",
+                      className: "text-2xl font-semibold tracking-tight text-white",
+                    },
+                    product.name
+                  ),
+                  h(
+                    "p",
+                    {
+                      key: "desc",
+                      className: "mt-3 text-sm leading-7 text-soft",
+                    },
+                    product.description
+                  ),
+                  h(
+                    "ul",
+                    {
+                      key: "features",
+                      className: "mt-6 space-y-3 text-sm leading-7 text-slate-200",
+                    },
+                    product.features.map(function (feature, index) {
+                      return h(
+                        "li",
+                        {
+                          key: product.name + "-feature-" + index,
+                          className: "flex items-start gap-3",
+                        },
+                        [
+                          h("span", {
+                            key: "dot",
+                            className:
+                              "mt-2 h-2.5 w-2.5 flex-none rounded-full bg-cyan shadow-[0_0_14px_rgba(6,182,212,0.8)]",
+                          }),
+                          h("span", { key: "text" }, feature),
+                        ]
+                      );
+                    })
+                  ),
+                  h(
+                    "div",
+                    {
+                      key: "cta-wrap",
+                      className: "mt-8 pt-2",
+                    },
+                    h(
+                      "a",
+                      {
+                        href: mailtoHref(product.name),
+                        className:
+                          "button-glow inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-cyan px-5 py-3 text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-cyan/90",
+                        "aria-label": "Request access to " + product.name,
+                      },
+                      [
+                        h("span", { key: "label" }, "Request Access"),
+                        h(ArrowUpRight, { key: "icon" }),
+                      ]
+                    )
+                  ),
+                ]
+              ),
+            ]
+          );
+        }
+
+        function MetricCard(props) {
+          return h(
+            "div",
+            {
+              className: cx(
+                "metric-panel fade-up rounded-2xl border border-white/10 p-5",
+                props.delayClass
+              ),
+            },
+            [
+              h(
+                "div",
+                {
+                  key: "label",
+                  className: "font-mono text-xs uppercase tracking-[0.24em] text-cyan/80",
+                },
+                "verified outcome"
+              ),
+              h(
+                "div",
+                {
+                  key: "value",
+                  className: "mt-3 text-lg font-semibold leading-7 text-white",
+                },
+                props.metric
+              ),
+            ]
+          );
+        }
+
+        function MiniPill(props) {
+          return h(
+            "div",
+            {
+              className:
+                "rounded-full border border-cyan/20 bg-white/[0.03] px-3 py-2 text-xs font-medium tracking-wide text-slate-200",
+            },
+            props.text
+          );
+        }
+
+        function HeroVisual() {
+          return h(
+            "div",
+            {
+              className: "surface relative overflow-hidden rounded-[2rem] p-6 shadow-glow sm:p-8",
+            },
+            [
+              h("div", {
+                key: "inner-orb",
+                className:
+                  "orb -right-16 top-6 h-40 w-40 bg-cyan/30",
+                style: { animationDelay: "1.6s" },
+              }),
+              h(
+                "div",
+                {
+                  key: "top-row",
+                  className:
+                    "relative flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between",
+                },
+                [
+                  h(
+                    "div",
+                    { key: "title-block" },
+                    [
+                      h(
+                        "div",
+                        {
+                          key: "label",
+                          className:
+                            "font-mono text-xs uppercase tracking-[0.28em] text-cyan/80",
+                        },
+                        "platform snapshot"
+                      ),
+                      h(
+                        "h2",
+                        {
+                          key: "headline",
+                          className: "mt-3 text-2xl font-semibold text-white",
+                        },
+                        "Focused AI systems for technical workflows"
+                      ),
+                    ]
+                  ),
+                  h(
+                    "div",
+                    {
+                      key: "uptime",
+                      className:
+                        "inline-flex items-center gap-2 rounded-full border border-cyan/20 bg-cyan/10 px-4 py-2 text-sm text-cyan",
+                    },
+                    [
+                      h("span", {
+                        key: "dot",
+                        className:
+                          "h-2.5 w-2.5 rounded-full bg-cyan shadow-[0_0_16px_rgba(6,182,212,0.9)]",
+                      }),
+                      h("span", { key: "text" }, "Ready for demos")
+                    ]
+                  ),
+                ]
+              ),
+              h("div", {
+                key: "line",
+                className: "hero-line my-6",
+              }),
+              h(
+                "div",
+                {
+                  key: "grid",
+                  className: "relative grid gap-4 sm:grid-cols-2",
+                },
+                [
+                  h(
+                    "div",
+                    {
+                      key: "workflow",
+                      className:
+                        "rounded-2xl border border-white/10 bg-white/[0.03] p-5",
+                    },
+                    [
+                      h(
+                        "div",
+                        {
+                          key: "title",
+                          className:
+                            "font-mono text-xs uppercase tracking-[0.24em] text-slate-400",
+                        },
+                        "core outputs"
+                      ),
+                      h(
+                        "div",
+                        {
+                          key: "items",
+                          className: "mt-4 space-y-3",
+                        },
+                        [
+                          rowItem("Permit packages", "Auto-routed hot/cold water plans"),
+                          rowItem("Marine recovery", "Scale and offset table reconstruction"),
+                          rowItem("Structured JSON", "P&ID components and flow topology"),
+                          rowItem("Sectioned specs", "6-section document generation"),
+                        ]
+                      ),
+                    ]
+                  ),
+                  h(
+                    "div",
+                    {
+                      key: "pills",
+                      className:
+                        "rounded-2xl border border-white/10 bg-white/[0.03] p-5",
+                    },
+                    [
+                      h(
+                        "div",
+                        {
+                          key: "title",
+                          className:
+                            "font-mono text-xs uppercase tracking-[0.24em] text-slate-400",
+                        },
+                        "sample deliverables"
+                      ),
+                      h(
+                        "div",
+                        {
+                          key: "list",
+                          className: "mt-4 flex flex-wrap gap-3",
+                        },
+                        [
+                          h(MiniPill, { key: "p1", text: "Isometric views" }),
+                          h(MiniPill, { key: "p2", text: "Pipe schedules" }),
+                          h(MiniPill, { key: "p3", text: "Compliance reports" }),
+                          h(MiniPill, { key: "p4", text: "Offset tables" }),
+                          h(MiniPill, { key: "p5", text: "Structured JSON" }),
+                          h(MiniPill, { key: "p6", text: "6-section specs" }),
+                        ]
+                      ),
+                    ]
+                  ),
+                ]
+              ),
+            ]
+          );
+        }
+
+        function rowItem(label, value) {
+          return h(
+            "div",
+            {
+              className: "flex items-start gap-3 rounded-2xl bg-slate-950/30 p-3",
+            },
+            [
+              h("span", {
+                key: "bar",
+                className:
+                  "mt-1 h-10 w-1.5 rounded-full bg-gradient-to-b from-cyan via-cyan/50 to-transparent",
+              }),
+              h(
+                "div",
+                { key: "text" },
+                [
+                  h(
+                    "div",
+                    {
+                      key: "label",
+                      className: "text-sm font-semibold text-white",
+                    },
+                    label
+                  ),
+                  h(
+                    "div",
+                    {
+                      key: "value",
+                      className: "mt-1 text-sm leading-6 text-soft",
+                    },
+                    value
+                  ),
+                ]
+              ),
+            ]
+          );
+        }
+
+        function App() {
+          return h(
+            "div",
+            {
+              className: "tech-grid relative min-h-screen overflow-hidden bg-base text-white",
+            },
+            [
+              h("div", {
+                key: "orb-left",
+                className: "orb left-[-100px] top-32 h-64 w-64 bg-cyan/30",
+              }),
+              h("div", {
+                key: "orb-right",
+                className: "orb right-[-80px] top-[520px] h-56 w-56 bg-sky-500/20",
+                style: { animationDelay: "2.2s" },
+              }),
+              h(
+                "div",
+                {
+                  key: "shell",
+                  className: "relative mx-auto max-w-7xl px-6 py-6 sm:px-8 lg:px-10",
+                },
+                [
+                  h(
+                    "header",
+                    {
+                      key: "header",
+                      className:
+                        "mb-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between",
+                    },
+                    [
+                      h(
+                        "div",
+                        { key: "brand" },
+                        [
+                          h(
+                            "div",
+                            {
+                              key: "eyebrow",
+                              className:
+                                "font-mono text-xs uppercase tracking-[0.32em] text-cyan/80",
+                            },
+                            "Harrison Wallace"
+                          ),
+                          h(
+                            "div",
+                            {
+                              key: "name",
+                              className:
+                                "mt-2 text-lg font-semibold tracking-[0.08em] text-white",
+                            },
+                            "Engineering AI Demo Suite"
+                          ),
+                        ]
+                      ),
+                      h(
+                        "a",
+                        {
+                          key: "email",
+                          href: "mailto:" + email,
+                          className:
+                            "inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-cyan/30 hover:text-white",
+                        },
+                        [
+                          h("span", { key: "label" }, email),
+                          h(ArrowUpRight, { key: "icon" }),
+                        ]
+                      ),
+                    ]
+                  ),
+                  h(
+                    "section",
+                    {
+                      key: "hero",
+                      className:
+                        "grid items-center gap-10 pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20",
+                    },
+                    [
+                      h(
+                        "div",
+                        {
+                          key: "copy",
+                          className: "fade-up max-w-3xl",
+                        },
+                        [
+                          h(SectionTag, { key: "tag", text: "AI for technical teams" }),
+                          h(
+                            "h1",
+                            {
+                              key: "headline",
+                              className:
+                                "text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl",
+                            },
+                            [
+                              h("span", { key: "line-1" }, "AI Tools for "),
+                              h(
+                                "span",
+                                { key: "line-2", className: "text-gradient" },
+                                "Engineering & Construction"
+                              ),
+                            ]
+                          ),
+                          h(
+                            "p",
+                            {
+                              key: "subtext",
+                              className:
+                                "mt-6 max-w-2xl text-lg leading-8 text-soft sm:text-xl",
+                            },
+                            "A focused product suite for permitting, marine drawing recovery, schematic digitization, and rapid technical specification authoring. Built to convert hard engineering workflows into structured deliverables."
+                          ),
+                          h(
+                            "div",
+                            {
+                              key: "actions",
+                              className: "mt-8 flex flex-col gap-4 sm:flex-row",
+                            },
+                            [
+                              h(
+                                "a",
+                                {
+                                  key: "explore",
+                                  href: "#products",
+                                  className:
+                                    "button-glow inline-flex items-center justify-center rounded-full border border-cyan/30 bg-cyan px-6 py-3 text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-cyan/90",
+                                },
+                                "Explore Products"
+                              ),
+                              h(
+                                "a",
+                                {
+                                  key: "contact",
+                                  href: "mailto:" + email + "?subject=" + encodeURIComponent("AI Demo Website Inquiry"),
+                                  className:
+                                    "inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan/30 hover:bg-white/[0.06]",
+                                },
+                                "Email Harrison"
+                              ),
+                            ]
+                          ),
+                        ]
+                      ),
+                      h(
+                        "div",
+                        {
+                          key: "visual",
+                          className: "fade-up delay-1",
+                        },
+                        h(HeroVisual)
+                      ),
+                    ]
+                  ),
+                  h(
+                    "section",
+                    {
+                      key: "metrics",
+                      className: "pb-16 lg:pb-20",
+                    },
+                    [
+                      h(
+                        "div",
+                        {
+                          key: "metric-head",
+                          className:
+                            "mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between",
+                        },
+                        [
+                          h(
+                            "div",
+                            { key: "copy" },
+                            [
+                              h(
+                                "div",
+                                {
+                                  key: "eyebrow",
+                                  className:
+                                    "font-mono text-xs uppercase tracking-[0.28em] text-cyan/80",
+                                },
+                                "Key metrics"
+                              ),
+                              h(
+                                "h2",
+                                {
+                                  key: "title",
+                                  className:
+                                    "mt-3 text-3xl font-semibold tracking-tight text-white",
+                                },
+                                "Signals that matter to engineering buyers"
+                              ),
+                            ]
+                          ),
+                          h(
+                            "p",
+                            {
+                              key: "desc",
+                              className: "max-w-2xl text-sm leading-7 text-soft",
+                            },
+                            "Each tool is centered on measurable output quality: exact scale recovery, deterministic spec delivery, permit documentation completeness, and structured extraction fidelity."
+                          ),
+                        ]
+                      ),
+                      h(
+                        "div",
+                        {
+                          key: "grid",
+                          className: "grid gap-4 sm:grid-cols-2 xl:grid-cols-4",
+                        },
+                        metrics.map(function (metric, index) {
+                          return h(MetricCard, {
+                            key: metric,
+                            metric: metric,
+                            delayClass:
+                              index === 1
+                                ? "delay-1"
+                                : index === 2
+                                  ? "delay-2"
+                                  : index === 3
+                                    ? "delay-3"
+                                    : "",
+                          });
+                        })
+                      ),
+                    ]
+                  ),
+                  h(
+                    "section",
+                    {
+                      key: "products",
+                      id: "products",
+                      className: "pb-16 lg:pb-20",
+                    },
+                    [
+                      h(
+                        "div",
+                        {
+                          key: "head",
+                          className:
+                            "mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between",
+                        },
+                        [
+                          h(
+                            "div",
+                            { key: "copy" },
+                            [
+                              h(
+                                "div",
+                                {
+                                  key: "eyebrow",
+                                  className:
+                                    "font-mono text-xs uppercase tracking-[0.28em] text-cyan/80",
+                                },
+                                "Products"
+                              ),
+                              h(
+                                "h2",
+                                {
+                                  key: "title",
+                                  className:
+                                    "mt-3 text-3xl font-semibold tracking-tight text-white",
+                                },
+                                "Four specialized AI products, one consistent demo experience"
+                              ),
+                            ]
+                          ),
+                          h(
+                            "p",
+                            {
+                              key: "desc",
+                              className: "max-w-2xl text-sm leading-7 text-soft",
+                            },
+                            "Every product card highlights the core workflow, the primary technical outputs, and a direct access path for pilots, demos, and customer evaluations."
+                          ),
+                        ]
+                      ),
+                      h(
+                        "div",
+                        {
+                          key: "cards",
+                          className: "grid gap-6 md:grid-cols-2 xl:grid-cols-4",
+                        },
+                        products.map(function (product, index) {
+                          return h(ProductCard, {
+                            key: product.name,
+                            product: product,
+                            delayClass:
+                              index === 1
+                                ? "delay-1"
+                                : index === 2
+                                  ? "delay-2"
+                                  : index === 3
+                                    ? "delay-3"
+                                    : "",
+                          });
+                        })
+                      ),
+                    ]
+                  ),
+                  h(
+                    "footer",
+                    {
+                      key: "footer",
+                      className:
+                        "border-t border-white/10 py-8 text-sm text-soft",
+                    },
+                    h(
+                      "div",
+                      {
+                        className:
+                          "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
+                      },
+                      [
+                        h(
+                          "div",
+                          { key: "text" },
+                          "Built by Harrison Wallace — hwallace2131@gmail.com"
+                        ),
+                        h(
+                          "a",
+                          {
+                            key: "mail",
+                            href: "mailto:" + email,
+                            className: "text-cyan transition hover:text-cyan/80",
+                          },
+                          "Contact"
+                        ),
+                      ]
+                    )
+                  ),
+                ]
+              ),
+            ]
+          );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+      })();
+    </script>
+  </body>
+</html>
